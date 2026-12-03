@@ -63,7 +63,7 @@ docs/                Planning documents and diagrams
 - [x] Revise the project design.
 - [x] Revise the Eisenhower matrix.
 - [x] Create the revised system diagram.
-- [ ] Create the Java application and muscle selection menu.
+- [x] Create the Java application and muscle selection menu.
 - [ ] Create the local equipment dataset.
 - [ ] Implement CSV file reading.
 - [ ] Implement muscle-to-equipment matching.
