@@ -1,10 +1,10 @@
-import java.util.ArrayList; //Used so I can create lists that I dont necessarly know the size of, ararys have that limitation
+import java.util.ArrayList; //Used to store matching equipment without needing a fixed list size
 import java.util.Scanner;
 import java.io.File;
 import java.io.FileNotFoundException;
 
 public class Main {
-    private static int option; // Declared outside methods because more then 1 method uses it.
+    private static int option; // Declared outside methods because multiple methods need access
 
     public static void main(String[] args) {
 
@@ -12,20 +12,19 @@ public class Main {
         printMenu();
 
         boolean goodInput = false;
-        // Keeps on looping untill a user inputs a valid input such as (0 - 6)
+
+        // Keeps on looping until the user enters a valid option between (0 - 6)
         while (!goodInput) {
             goodInput = chooseOption(scan);
         }
 
-        // only read it if the option is not zero (zero is quit)
+        // only go on to read the database if the option is not zero (quit)
         if (option != 0) {
             readEquipment();
         }
 
         scan.close();
     }
-
-    // I chose to make a sepearte method to print for organization purposes.
 
     public static void printMenu() {
         // Prints the interface of options to the terminal
@@ -42,16 +41,16 @@ public class Main {
                         "Enter your choice:");
     }
 
-    // This method returns a boolean which and takes in a scanner so we can use the
-    // scanner used in main instead of creating a new one,
-    // and it returns a boolean so the program know when to stop looping the while
-    // loop, when a valid input is typed.
+    // This method takes in a Scanner so we can reuse the scanner
+    // created in main instead of making a new one
+    // It returns a boolean so the program knows to stop
+    // looping after a valid input is entered
 
     public static boolean chooseOption(Scanner scan) {
-        // I use a try, catch statement because a user inputing something that is not a
-        // integer to option would cause the program to crash, instead
-        // I decide to catch the error and allow the user to instead type in a new
-        // input.
+        // I use a try-catch statement because a user
+        // entering something that is not a integer would cause an error
+        // Instead, I catch the exception and allow the
+        // user to enter a new input
         try {
             option = scan.nextInt();
 
@@ -66,7 +65,7 @@ public class Main {
                 return false;
             }
 
-        } catch (Exception e) { // Catches any
+        } catch (Exception e) {
             scan.nextLine();
             System.out.println("Input not recognized. Try again.");
             return false;
@@ -75,12 +74,16 @@ public class Main {
     }
 
     public static void readEquipment() {
+        // Uses a try catch as when opening a CSV file, if the file is not found it
+        // throws an exception
         try {
             File equipmentDataBase = new File("src/main/resources/equipment.csv");
             Scanner fileScanner = new Scanner(equipmentDataBase);
 
             String muscleGroup = "";
 
+            // Converting the option number, into a string to compare to the muscle group
+            // column in the CSV file
             switch (option) {
                 case 1:
                     muscleGroup = "Chest";
@@ -102,16 +105,24 @@ public class Main {
                     break;
             }
 
-            // for the header row or any other rows that might be wrong.
+            // Skips the header row because it only contains column names
             if (fileScanner.hasNextLine()) {
                 fileScanner.nextLine();
             }
+
+            // Array list of String arrays because each equipment entry
+            // contains multiple pieces of information
+
             ArrayList<String[]> equipmentMatches = new ArrayList<>();
 
+            // Keeps on looping through the csv file until the end of the file
             while (fileScanner.hasNextLine()) {
                 String line = fileScanner.nextLine();
+                // Splits the data into an array, since CSV information is separated by ","
                 String[] parts = line.split(",");
 
+                // Only adds equipment to the ArrayList if the row contains
+                // five fields and the muscle group matches the user's selection
                 if (parts.length == 5 && parts[1].equals(muscleGroup)) {
                     equipmentMatches.add(parts);
                 }
@@ -119,8 +130,10 @@ public class Main {
             }
 
             System.out.println("=== Equipment for " + muscleGroup + "===");
-            System.out.println("There are " + equipmentMatches.size() + " equipments found for your muscle group!");
+            System.out.println(
+                    "There are " + equipmentMatches.size() + " pieces of equipment found for your muscle group!");
 
+            // loops through all equipment entries that match the selected muscle group
             for (int i = 0; i < equipmentMatches.size(); i++) {
                 String[] equipment = equipmentMatches.get(i);
 
@@ -132,7 +145,7 @@ public class Main {
                 System.out.println("");
                 System.out.println("Location and quantity of machines : " + equipment[3]);
                 System.out.println("");
-                System.out.println("Excercise : " + equipment[4]);
+                System.out.println("Exercise : " + equipment[4]);
                 System.out.println("");
                 System.out.println("");
             }
