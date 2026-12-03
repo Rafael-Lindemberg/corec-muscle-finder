@@ -30,7 +30,9 @@ Users will check equipment availability themselves. The application will not tra
 
 The application will load equipment information from a local CSV file. Users will select a muscle group through a terminal menu, and the program will search the available equipment data for matching results. Users can then select equipment to view relevant exercises.
 
-The original system diagram will be updated to reflect the revised implementation.
+The following diagram shows the revised application architecture.
+
+![Revised system diagram](docs/system-diagram-v2.png)
 
 ## Tech Stack
 
@@ -58,6 +60,9 @@ docs/                Planning documents and diagrams
 - [x] Define the project problem and initial scope.
 - [x] Create the GitHub repository and project structure.
 - [x] Revise the project scope and technology stack.
+- [x] Revise the project design.
+- [x] Revise the Eisenhower matrix.
+- [x] Create the revised system diagram.
 - [ ] Create the Java application and muscle selection menu.
 - [ ] Create the local equipment dataset.
 - [ ] Implement CSV file reading.
@@ -81,18 +86,25 @@ docs/                Planning documents and diagrams
 
 ### Final Deliverables
 
-- [ ] Update the system diagram.
+- [ ] Make sure that the revised system diagram matches the final implementation.
 - [ ] Complete setup and running instructions.
 - [ ] Test the application from a fresh repository clone.
 - [ ] Record and upload the video walkthrough.
 
 ## Planning Documents
 
+
+### Revised Planning Documents
+
+- [Revised project design](docs/project-design-v2.md)
+- [Revised Eisenhower matrix](docs/eisenhower-matrix-v2.md)
+- [Revised editable system diagram](docs/system-diagram-v2.drawio)
+
+### Original Planning Documents
+
 - [Original project design](docs/project-design.pdf)
 - [Original Eisenhower matrix PDF](docs/eisenhower-matrix.pdf)
 - [Original Eisenhower matrix text](docs/eisenhower-matrix.md)
-- [Editable system diagram](docs/system-diagram.drawio)
+- [Original editable system diagram](docs/system-diagram.drawio)
+- [Original system diagram image](docs/system-diagram.png)
 
-### Original System Diagram
-
-![Original system diagram](docs/system-diagram.png)
