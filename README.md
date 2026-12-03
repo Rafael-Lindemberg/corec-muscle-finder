@@ -78,10 +78,10 @@ docs/                Planning documents and diagrams
 - [x] Revise the Eisenhower matrix.
 - [x] Create the revised system diagram.
 - [x] Create the Java application and muscle selection menu.
-- [ ] Create the local equipment dataset.
-- [ ] Implement CSV file reading.
-- [ ] Implement muscle-to-equipment matching.
-- [ ] Display equipment summaries and locations.
+- [x] Create the local equipment dataset.
+- [x] Implement CSV file reading.
+- [x] Implement muscle-to-equipment matching.
+- [x] Display equipment summaries and locations.
 - [ ] Display exercises for selected equipment.
 - [ ] Implement input validation and error handling.
 - [ ] Test the complete MVP.
