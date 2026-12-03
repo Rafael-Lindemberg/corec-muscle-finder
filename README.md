@@ -44,6 +44,20 @@ The following diagram shows the revised application architecture.
 
 No external libraries, APIs, or databases are required. Equipment locations were manually verified at the CoRec.
 
+## Data Source
+
+Equipment names, locations, and listed quantities
+are based on Purdue Recreation & Wellness's
+official indoor facility equipment inventory.
+
+Source:
+https://www.purdue.edu/recwell/visit/facility/indoor-facility-info.php
+
+Accessed: December 3, 2026.
+
+Muscle group classifications, equipment descriptions,
+and exercise suggestions were added for this application.
+
 ## Project Structure
 
 ```text
