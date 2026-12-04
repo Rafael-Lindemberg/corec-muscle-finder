@@ -8,21 +8,40 @@ public class Main {
 
     public static void main(String[] args) {
 
+        boolean running = true;
         Scanner scan = new Scanner(System.in);
-        printMenu();
+        while (running) {
+            ArrayList<String[]> equipmentMatches = new ArrayList<>();
 
-        boolean goodInput = false;
+            printMenu();
 
-        // Keeps on looping until the user enters a valid option between (0 - 6)
-        while (!goodInput) {
-            goodInput = chooseOption(scan);
+            boolean goodInput = false;
+
+            // Keeps on looping until the user enters a valid option between (0 - 6)
+            while (!goodInput) {
+                goodInput = chooseOption(scan);
+            }
+
+            // only go on to read the database if the option is not zero (quit)
+            if (option == 0) {
+                running = false;
+                break;
+            }
+            equipmentMatches = readEquipment();
+
+            int excerciseChoise = -1;
+            if (!equipmentMatches.isEmpty()) {
+                while (excerciseChoise == -1) {
+                    excerciseChoise = choseEquipment(scan, equipmentMatches);
+                }
+
+            }
+
+            if (excerciseChoise == 0) {
+                continue;
+            }
+
         }
-
-        // only go on to read the database if the option is not zero (quit)
-        if (option != 0) {
-            readEquipment();
-        }
-
         scan.close();
     }
 
@@ -73,7 +92,12 @@ public class Main {
 
     }
 
-    public static void readEquipment() {
+    public static ArrayList<String[]> readEquipment() {
+
+        // Array list of String arrays because each equipment entry
+        // contains multiple pieces of information
+
+        ArrayList<String[]> equipmentMatches = new ArrayList<>();
         // Uses a try catch as when opening a CSV file, if the file is not found it
         // throws an exception
         try {
@@ -109,11 +133,6 @@ public class Main {
             if (fileScanner.hasNextLine()) {
                 fileScanner.nextLine();
             }
-
-            // Array list of String arrays because each equipment entry
-            // contains multiple pieces of information
-
-            ArrayList<String[]> equipmentMatches = new ArrayList<>();
 
             // Keeps on looping through the csv file until the end of the file
             while (fileScanner.hasNextLine()) {
@@ -154,5 +173,32 @@ public class Main {
         } catch (FileNotFoundException e) {
             System.out.println("Equipment file not found.");
         }
+
+        return equipmentMatches;
     }
+
+    public static int choseEquipment(Scanner scan, ArrayList<String[]> equipmentMatches) {
+        try {
+            System.out.println("Select a machine  1 - " + equipmentMatches.size() + " or 0 to return to main menu");
+            int equipmentOption = scan.nextInt();
+
+            if (equipmentOption == 0) {
+                System.out.println("Return to main menu!");
+                return equipmentOption;
+            } else if (equipmentOption > 0 && equipmentOption <= equipmentMatches.size()) {
+                System.out.println("Your option was: " + equipmentOption);
+                return equipmentOption;
+            } else {
+                System.out.println("Enter a valid machine number");
+                return -1;
+            }
+
+        } catch (Exception e) {
+            scan.nextLine();
+            System.out.println("Input not recognized. Try again.");
+            return -1;
+        }
+
+    }
+
 }

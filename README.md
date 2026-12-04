@@ -82,6 +82,8 @@ docs/                Planning documents and diagrams
 - [x] Implement CSV file reading.
 - [x] Implement muscle-to-equipment matching.
 - [x] Display equipment summaries and locations.
+- [x] Implement equipment selection.
+- [x] Implement navigation back to the main menu.
 - [ ] Display exercises for selected equipment.
 - [ ] Implement input validation and error handling.
 - [ ] Test the complete MVP.
