@@ -7,9 +7,14 @@ public class Main {
     private static int option; // Declared outside methods because multiple methods need access
 
     public static void main(String[] args) {
-
+        // Controls if the app should continue running;
         boolean running = true;
+
+        // created and closed outside the while loop so we can use it continuously
+        // throughout the app without closing it before the user is done.
         Scanner scan = new Scanner(System.in);
+        // Allows the user to return to the main menu and select different muscle groups
+        // without having to restart app
         while (running) {
             ArrayList<String[]> equipmentMatches = new ArrayList<>();
 
@@ -22,26 +27,40 @@ public class Main {
                 goodInput = chooseOption(scan);
             }
 
-            // only go on to read the database if the option is not zero (quit)
+            // Exits the app before accessing the database if the user selects 0 in the main
+            // menu
             if (option == 0) {
                 running = false;
                 break;
             }
             equipmentMatches = readEquipment();
 
-            int excerciseChoise = -1;
+            // -1 represents an invalid equipment selection
+            int equipmentChoice = -1;
+            // only requests an equipment selection if the matching equipment exists
             if (!equipmentMatches.isEmpty()) {
-                while (excerciseChoise == -1) {
-                    excerciseChoise = choseEquipment(scan, equipmentMatches);
+                // repeats until the user selects a valid equipment
+                while (equipmentChoice == -1) {
+                    equipmentChoice = chooseEquipment(scan, equipmentMatches);
                 }
 
             }
 
-            if (excerciseChoise == 0) {
+            // If the user selects 0 restarts to the main menu, this while loop iteration
+            // ends
+            if (equipmentChoice == 0) {
                 continue;
             }
 
+            if (equipmentChoice > 0) {
+                displayExcercises(equipmentChoice, equipmentMatches);
+
+                // Ends the application after displaying the selected exercise.
+                running = false;
+            }
+
         }
+        // closes only when app is done
         scan.close();
     }
 
@@ -66,13 +85,20 @@ public class Main {
     // looping after a valid input is entered
 
     public static boolean chooseOption(Scanner scan) {
+
         // I use a try-catch statement because a user
-        // entering something that is not a integer would cause an error
+        // entering something that is not an integer would cause an error
         // Instead, I catch the exception and allow the
         // user to enter a new input
-        try {
-            option = scan.nextInt();
 
+        if (!scan.hasNext()) {
+            option = 0;
+            System.out.println("No more input. Exiting application.");
+            return true;
+        }
+        try {
+
+            option = scan.nextInt();
             if (option == 0) {
                 System.out.println("Goodbye!");
                 return true;
@@ -164,9 +190,6 @@ public class Main {
                 System.out.println("");
                 System.out.println("Location and quantity of machines : " + equipment[3]);
                 System.out.println("");
-                System.out.println("Exercise : " + equipment[4]);
-                System.out.println("");
-                System.out.println("");
             }
 
             fileScanner.close();
@@ -174,12 +197,20 @@ public class Main {
             System.out.println("Equipment file not found.");
         }
 
+        // returns the matching equipment so other methods can access it, as the array
+        // list in the method only exists inside this method.
         return equipmentMatches;
     }
 
-    public static int choseEquipment(Scanner scan, ArrayList<String[]> equipmentMatches) {
+    // Validates the users equipment selection using the number of matching
+    // equipments as the upper limit
+    // Returns 0 to go back to the main menu, and -1 for a invalid input
+    public static int chooseEquipment(Scanner scan, ArrayList<String[]> equipmentMatches) {
         try {
             System.out.println("Select a machine  1 - " + equipmentMatches.size() + " or 0 to return to main menu");
+            if (!scan.hasNext()) {
+                return 0;
+            }
             int equipmentOption = scan.nextInt();
 
             if (equipmentOption == 0) {
@@ -194,11 +225,27 @@ public class Main {
             }
 
         } catch (Exception e) {
+            // Discards invalid input so the Scanner does not read it again.
             scan.nextLine();
             System.out.println("Input not recognized. Try again.");
             return -1;
         }
 
+    }
+
+    public static void displayExcercises(int equipmentChoice, ArrayList<String[]> equipmentMatches) {
+
+        // Subtracts 1 because ArrayList indexes start at 0
+        // while the equipment numbers displayed to the user start at 1.
+        String[] selectEquipment = equipmentMatches.get(equipmentChoice - 1);
+
+        System.out.println("\n=== SELECTED EQUIPMENT ===");
+        System.out.println("Equipment: " + selectEquipment[0]);
+        System.out.println("Muscle group: " + selectEquipment[1]);
+        System.out.println("Description: " + selectEquipment[2]);
+        System.out.println("Location: " + selectEquipment[3]);
+        System.out.println("Exercise: " + selectEquipment[4]);
+        System.out.println();
     }
 
 }
